@@ -1,0 +1,52 @@
+body {
+  font-family: sans-serif;
+  margin: 0;
+}
+
+.pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr;                          /* móvil: 1 columna */
+  gap: 12px;
+  margin: 16px 0;
+}
+
+@media (min-width: 600px) {
+  .galeria { grid-template-columns: repeat(2, 1fr); }  /* tableta: 2 */
+}
+
+@media (min-width: 960px) {
+  .galeria { grid-template-columns: repeat(4, 1fr); }  /* escritorio: 4 */
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta p {
+  margin: 4px 0;
+}
+
+.error {
+  background: #fde8e8;
+  color: #9b1c1c;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

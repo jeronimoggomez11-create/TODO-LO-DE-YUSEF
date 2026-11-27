@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de perros</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="pagina">
+    <h1>Galería de perros</h1>
+
+    <div>
+      <label for="raza">Raza</label>
+      <select id="raza">
+        <option value="">Todas las razas</option>
+      </select>
+    </div>
+
+    <p id="contador">0 imágenes · raza: Todas</p>
+
+    <p id="carga" role="status" hidden>Cargando...</p>
+    <div id="error" class="error" role="alert" hidden>
+      <p id="texto-error"></p>
+      <button id="reintentar" type="button">Reintentar</button>
+    </div>
+
+    <section id="galeria" class="galeria" aria-label="Fotos de perros"></section>
+
+    <button id="mas" type="button">Traer 5 imágenes</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

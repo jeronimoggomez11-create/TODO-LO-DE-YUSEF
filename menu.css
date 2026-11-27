@@ -1,0 +1,103 @@
+:root {
+  --barra: #f4f5f7;
+  --texto: #1b2230;
+  --suave: #5b6578;
+  --linea: #d6dae2;
+  --activo: #2f5bea;
+  --alto: 52px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --barra: #171b24;
+    --texto: #e9ecf2;
+    --suave: #9aa4b8;
+    --linea: #2b3242;
+    --activo: #7b9bff;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--barra);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.barra {
+  flex: none;
+  height: var(--alto);
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding: 0 16px;
+  background: var(--barra);
+  border-bottom: 1px solid var(--linea);
+}
+
+.marca {
+  align-self: center;
+  font-weight: 700;
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.menu {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.menu::-webkit-scrollbar { display: none; }
+
+.menu a {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--suave);
+  text-decoration: none;
+  font-size: .95rem;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.menu a:hover { color: var(--texto); }
+.menu a[aria-current="page"] {
+  color: var(--texto);
+  font-weight: 600;
+  border-bottom-color: var(--activo);
+}
+.menu a:focus-visible,
+.externo:focus-visible {
+  outline: 2px solid var(--activo);
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+
+.externo {
+  align-self: center;
+  color: var(--suave);
+  font-size: .85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.externo:hover { color: var(--texto); }
+
+#visor {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .marca { display: none; }
+  .externo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
